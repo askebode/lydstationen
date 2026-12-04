@@ -152,12 +152,6 @@
     max-width: 520px;
 }
 
-/* Nye tekstlinjer genbruger .steps-note's typografi — kun afstand sættes her */
-.hero-weekend {
-    margin: 0 0 30px;
-    max-width: 520px;
-}
-
 /* Hero-knapper: .page-hero .hero-actions gælder ikke her, så flex sættes lokalt */
 .landing-hero .hero-actions {
     display: flex;
@@ -165,20 +159,94 @@
     gap: 12px;
 }
 
-/* På mobil skal begge knapper kunne stå på samme række */
+/* Ring er den primære handling og fylder sin egen række */
+.hero-call {
+    flex: 1 1 auto;
+    text-align: center;
+    font-size: 1.05rem;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    max-width: 420px;
+}
+
+/* SMS og mail deler rækken nedenunder */
+.hero-actions--sekundaer {
+    margin-top: 12px;
+    max-width: 420px;
+}
+
+.hero-actions--sekundaer .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+}
+
 @media (max-width: 520px) {
     .landing-hero .hero-actions {
         flex-wrap: nowrap;
     }
 
     .landing-hero .hero-actions .btn {
-        flex: 0 1 auto;
         min-width: 0;
-        padding-left: 16px;
-        padding-right: 16px;
+        padding-left: 14px;
+        padding-right: 14px;
         font-size: 0.85rem;
         white-space: nowrap;
         text-align: center;
+    }
+
+    .hero-call {
+        font-size: 1rem;
+    }
+}
+
+/* ---------------- Hvem står bag ----------------
+   Lille rundt portræt ved siden af teksten — bevidst en thumbnail,
+   ikke et stort billede, så afsnittet understøtter uden at dominere. */
+.bag-om {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(20px, 3vw, 30px);
+    max-width: 760px;
+}
+
+.bag-om-foto {
+    flex: 0 0 auto;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    box-shadow: var(--shadow);
+}
+
+.bag-om-tekst h2 {
+    margin-bottom: 16px;
+}
+
+.bag-om-tekst p {
+    color: var(--brown-soft);
+    font-size: 1.02rem;
+    margin: 0 0 16px;
+}
+
+.bag-om-tekst strong {
+    color: var(--slate-dark);
+}
+
+.bag-om-tekst .btn {
+    margin-top: 6px;
+}
+
+@media (max-width: 620px) {
+    .bag-om {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .bag-om-foto {
+        width: 80px;
+        height: 80px;
     }
 }
 

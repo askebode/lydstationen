@@ -706,7 +706,8 @@ input[type="checkbox"]:checked+label {
 }
 
 .section--kontakt .section-num {
-    color: rgba(250, 245, 236, 0.7);
+    /* 0.7 gav kontrast 4,45 mod den blågrå baggrund — lige under WCAG AA's 4,5 */
+    color: rgba(250, 245, 236, 0.82);
 }
 
 .kontakt-grid {

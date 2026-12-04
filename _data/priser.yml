@@ -1,13 +1,13 @@
 # ============================================================
-#  Transport & service — priser
+#  Transport & service - priser
 #
-#  Kanonisk kilde: Notion → "Prisliste — Lydudlejning" →
+#  Kanonisk kilde: Notion → "Prisliste - Lydudlejning" →
 #  sektionen "Transport & service". Ved uoverensstemmelse
-#  vinder Notion. Ret her — aldrig direkte i HTML.
+#  vinder Notion. Ret her - aldrig direkte i HTML.
 #
 #  Alle priser i DKK INKL. moms (siden er kundevendt og
 #  henvender sig primært til privatkunder). Notion fører
-#  både ekskl. og inkl. moms — her bruges inkl.
+#  både ekskl. og inkl. moms - her bruges inkl.
 #
 #  Zoner regnes i KØREAFSTAND fra Egense Stationsvej 3,
 #  5700 Svendborg.
@@ -21,7 +21,7 @@ transport:
   selvafhentning:
     titel: Selvafhentning
     pris: 0 kr.
-    beskrivelse: Hent og aflever selv i Egense. Billigst — og altid en mulighed.
+    beskrivelse: Hent og aflever selv i Egense. Billigst - og altid en mulighed.
 
   niveauer:
     - titel: Levering og afhentning
@@ -44,4 +44,4 @@ transport:
           omraade: Faaborg, Kværndrup, Ringe m.fl.
           pris: 1.250 kr.
 
-  langt_vaek: Bor du længere væk end 30 km? Skriv til mig — så finder vi ud af det.
+  langt_vaek: Bor du længere væk end 30 km? Skriv til mig - så finder vi ud af det.

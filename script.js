@@ -100,7 +100,7 @@ document.querySelectorAll('form[action*="formspree"]').forEach(form => {
             headers: { 'Accept': 'application/json' }
         }).then(res => {
             if (res.ok) {
-                // Signalér til analytics.js at en booking/besked er sendt (konvertering)
+                // Signalér til events.js at en booking/besked er sendt (konvertering)
                 document.dispatchEvent(new CustomEvent('lydstationen:booking-success'));
                 form.innerHTML =
                     '<div class="form-success">' +
@@ -109,8 +109,17 @@ document.querySelectorAll('form[action*="formspree"]').forEach(form => {
                     '<a href="tel:+4522940935">+45 22 94 09 35</a>.</p>' +
                     '</div>';
             } else {
+                // Mailen kan være nået frem alligevel — gør det synligt i GA4
+                document.dispatchEvent(new CustomEvent('lydstationen:booking-error', {
+                    detail: { status: res.status }
+                }));
                 showFormError(form, btn, original);
             }
-        }).catch(() => showFormError(form, btn, original));
+        }).catch(() => {
+            document.dispatchEvent(new CustomEvent('lydstationen:booking-error', {
+                detail: { status: 0 }
+            }));
+            showFormError(form, btn, original);
+        });
     });
 });
