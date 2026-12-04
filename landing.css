@@ -200,6 +200,56 @@
     }
 }
 
+/* ---------------- Hvem står bag ----------------
+   Lille rundt portræt ved siden af teksten — bevidst en thumbnail,
+   ikke et stort billede, så afsnittet understøtter uden at dominere. */
+.bag-om {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(20px, 3vw, 30px);
+    max-width: 760px;
+}
+
+.bag-om-foto {
+    flex: 0 0 auto;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    box-shadow: var(--shadow);
+}
+
+.bag-om-tekst h2 {
+    margin-bottom: 16px;
+}
+
+.bag-om-tekst p {
+    color: var(--brown-soft);
+    font-size: 1.02rem;
+    margin: 0 0 16px;
+}
+
+.bag-om-tekst strong {
+    color: var(--slate-dark);
+}
+
+.bag-om-tekst .btn {
+    margin-top: 6px;
+}
+
+@media (max-width: 620px) {
+    .bag-om {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .bag-om-foto {
+        width: 80px;
+        height: 80px;
+    }
+}
+
 .pakker-note {
     margin: 22px 0 0;
 }
