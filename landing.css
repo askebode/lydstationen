@@ -152,12 +152,6 @@
     max-width: 520px;
 }
 
-/* Nye tekstlinjer genbruger .steps-note's typografi — kun afstand sættes her */
-.hero-weekend {
-    margin: 0 0 30px;
-    max-width: 520px;
-}
-
 /* Hero-knapper: .page-hero .hero-actions gælder ikke her, så flex sættes lokalt */
 .landing-hero .hero-actions {
     display: flex;
@@ -165,20 +159,44 @@
     gap: 12px;
 }
 
-/* På mobil skal begge knapper kunne stå på samme række */
+/* Ring er den primære handling og fylder sin egen række */
+.hero-call {
+    flex: 1 1 auto;
+    text-align: center;
+    font-size: 1.05rem;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    max-width: 420px;
+}
+
+/* SMS og mail deler rækken nedenunder */
+.hero-actions--sekundaer {
+    margin-top: 12px;
+    max-width: 420px;
+}
+
+.hero-actions--sekundaer .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+}
+
 @media (max-width: 520px) {
     .landing-hero .hero-actions {
         flex-wrap: nowrap;
     }
 
     .landing-hero .hero-actions .btn {
-        flex: 0 1 auto;
         min-width: 0;
-        padding-left: 16px;
-        padding-right: 16px;
+        padding-left: 14px;
+        padding-right: 14px;
         font-size: 0.85rem;
         white-space: nowrap;
         text-align: center;
+    }
+
+    .hero-call {
+        font-size: 1rem;
     }
 }
 

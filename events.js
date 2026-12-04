@@ -23,6 +23,12 @@ function track(name, params) {
     if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
 }
 
+// Sidesti sendes med på konverteringer, så det kan ses i GA4
+// hvilken side der skabte henvendelsen.
+function sidesti() {
+    return (location.pathname || '/') + (location.search || '');
+}
+
 // Bemærk: der sendes bevidst INGEN 'value' med herfra.
 // Værdien sættes på hver konvertering inde i Google Ads
 // (Mål → Konverteringer → vælg handlingen → Værdi), så den kan
@@ -42,7 +48,8 @@ document.addEventListener('DOMContentLoaded', function () {
         link.addEventListener('click', function () {
             track('opkald', {
                 event_category: 'kontakt',
-                event_label: link.getAttribute('href')
+                event_label: link.getAttribute('href'),
+                page_path: sidesti()
             });
             adsConversion(ADS_CALL_LABEL);
         });
@@ -51,7 +58,18 @@ document.addEventListener('DOMContentLoaded', function () {
     // Klik på email-links (mailto:) → engagement
     document.querySelectorAll('a[href^="mailto:"]').forEach(function (link) {
         link.addEventListener('click', function () {
-            track('email_klik', { event_category: 'kontakt' });
+            track('email_klik', { event_category: 'kontakt', page_path: sidesti() });
+        });
+    });
+
+    // Klik på SMS-links → engagement.
+    //   Bevidst sit eget navn: det ville være misvisende at lægge sms
+    //   ind under 'opkald' eller 'email_klik', og de tre importerede
+    //   hændelser skal stå urørt. Skal importeres særskilt i Google Ads,
+    //   hvis den skal tælle som konvertering.
+    document.querySelectorAll('a[href^="sms:"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+            track('sms_klik', { event_category: 'kontakt', page_path: sidesti() });
         });
     });
 
@@ -95,6 +113,20 @@ document.addEventListener('DOMContentLoaded', function () {
 //  Fyres FØRST når Formspree svarer OK (se script.js), så vi
 //  ikke tæller mislykkede eller afbrudte indsendelser med.
 document.addEventListener('lydstationen:booking-success', function () {
-    track('generate_lead', { event_category: 'kontakt' });
+    track('generate_lead', { event_category: 'kontakt', page_path: sidesti() });
     adsConversion(ADS_FORM_LABEL);
+});
+
+// ── Mislykket indsendelse ───────────────────────────────────
+//  IKKE en konvertering. Formålet er at gøre tabte henvendelser
+//  synlige i GA4: svarer Formspree ikke OK, er mailen måske
+//  alligevel nået frem, uden at generate_lead er fyret. Uden
+//  denne hændelse sker det lydløst.
+document.addEventListener('lydstationen:booking-error', function (e) {
+    var d = (e && e.detail) || {};
+    track('formular_fejl', {
+        event_category: 'kontakt',
+        event_label: d.status ? String(d.status) : 'netvaerk',
+        page_path: sidesti()
+    });
 });
